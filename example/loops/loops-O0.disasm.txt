@@ -1,0 +1,275 @@
+
+artifacts/loops.o:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <for_complete>:
+   0:	55                   	push   rbp
+   1:	48 89 e5             	mov    rbp,rsp
+   4:	48 83 ec 10          	sub    rsp,0x10
+   8:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+   b:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  12:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  19:	eb 0a                	jmp    25 <for_complete+0x25>
+  1b:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  1e:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+  21:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+  25:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  28:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+  2b:	7e ee                	jle    1b <for_complete+0x1b>
+  2d:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  30:	48 83 c4 10          	add    rsp,0x10
+  34:	5d                   	pop    rbp
+  35:	c3                   	ret
+
+0000000000000036 <for_no_init>:
+  36:	55                   	push   rbp
+  37:	48 89 e5             	mov    rbp,rsp
+  3a:	48 83 ec 10          	sub    rsp,0x10
+  3e:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  41:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  48:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  4f:	eb 0a                	jmp    5b <for_no_init+0x25>
+  51:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  54:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+  57:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+  5b:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  5e:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+  61:	7e ee                	jle    51 <for_no_init+0x1b>
+  63:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  66:	48 83 c4 10          	add    rsp,0x10
+  6a:	5d                   	pop    rbp
+  6b:	c3                   	ret
+
+000000000000006c <for_no_condition>:
+  6c:	55                   	push   rbp
+  6d:	48 89 e5             	mov    rbp,rsp
+  70:	48 83 ec 10          	sub    rsp,0x10
+  74:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  77:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  7e:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  85:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  88:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+  8b:	7f 0c                	jg     99 <for_no_condition+0x2d>
+  8d:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  90:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+  93:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+  97:	eb ec                	jmp    85 <for_no_condition+0x19>
+  99:	90                   	nop
+  9a:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  9d:	48 83 c4 10          	add    rsp,0x10
+  a1:	5d                   	pop    rbp
+  a2:	c3                   	ret
+
+00000000000000a3 <for_no_update>:
+  a3:	55                   	push   rbp
+  a4:	48 89 e5             	mov    rbp,rsp
+  a7:	48 83 ec 10          	sub    rsp,0x10
+  ab:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  ae:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  b5:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  bc:	eb 0a                	jmp    c8 <for_no_update+0x25>
+  be:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  c1:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+  c4:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+  c8:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  cb:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+  ce:	7e ee                	jle    be <for_no_update+0x1b>
+  d0:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  d3:	48 83 c4 10          	add    rsp,0x10
+  d7:	5d                   	pop    rbp
+  d8:	c3                   	ret
+
+00000000000000d9 <for_no_init_condition>:
+  d9:	55                   	push   rbp
+  da:	48 89 e5             	mov    rbp,rsp
+  dd:	48 83 ec 10          	sub    rsp,0x10
+  e1:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  e4:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  eb:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  f2:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  f5:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+  f8:	7f 0c                	jg     106 <for_no_init_condition+0x2d>
+  fa:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  fd:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+ 100:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+ 104:	eb ec                	jmp    f2 <for_no_init_condition+0x19>
+ 106:	90                   	nop
+ 107:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 10a:	48 83 c4 10          	add    rsp,0x10
+ 10e:	5d                   	pop    rbp
+ 10f:	c3                   	ret
+
+0000000000000110 <for_no_init_update>:
+ 110:	55                   	push   rbp
+ 111:	48 89 e5             	mov    rbp,rsp
+ 114:	48 83 ec 10          	sub    rsp,0x10
+ 118:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 11b:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+ 122:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+ 129:	eb 0a                	jmp    135 <for_no_init_update+0x25>
+ 12b:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 12e:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+ 131:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+ 135:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 138:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+ 13b:	7e ee                	jle    12b <for_no_init_update+0x1b>
+ 13d:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 140:	48 83 c4 10          	add    rsp,0x10
+ 144:	5d                   	pop    rbp
+ 145:	c3                   	ret
+
+0000000000000146 <for_no_condition_update>:
+ 146:	55                   	push   rbp
+ 147:	48 89 e5             	mov    rbp,rsp
+ 14a:	48 83 ec 10          	sub    rsp,0x10
+ 14e:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 151:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+ 158:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+ 15f:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 162:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+ 165:	7f 0c                	jg     173 <for_no_condition_update+0x2d>
+ 167:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 16a:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+ 16d:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+ 171:	eb ec                	jmp    15f <for_no_condition_update+0x19>
+ 173:	90                   	nop
+ 174:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 177:	48 83 c4 10          	add    rsp,0x10
+ 17b:	5d                   	pop    rbp
+ 17c:	c3                   	ret
+
+000000000000017d <for_empty_header>:
+ 17d:	55                   	push   rbp
+ 17e:	48 89 e5             	mov    rbp,rsp
+ 181:	48 83 ec 10          	sub    rsp,0x10
+ 185:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 188:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+ 18f:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+ 196:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 199:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+ 19c:	7f 0c                	jg     1aa <for_empty_header+0x2d>
+ 19e:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 1a1:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+ 1a4:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+ 1a8:	eb ec                	jmp    196 <for_empty_header+0x19>
+ 1aa:	90                   	nop
+ 1ab:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 1ae:	48 83 c4 10          	add    rsp,0x10
+ 1b2:	5d                   	pop    rbp
+ 1b3:	c3                   	ret
+
+00000000000001b4 <while_sum>:
+ 1b4:	55                   	push   rbp
+ 1b5:	48 89 e5             	mov    rbp,rsp
+ 1b8:	48 83 ec 10          	sub    rsp,0x10
+ 1bc:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 1bf:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+ 1c6:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+ 1cd:	eb 0a                	jmp    1d9 <while_sum+0x25>
+ 1cf:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 1d2:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+ 1d5:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+ 1d9:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 1dc:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+ 1df:	7e ee                	jle    1cf <while_sum+0x1b>
+ 1e1:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 1e4:	48 83 c4 10          	add    rsp,0x10
+ 1e8:	5d                   	pop    rbp
+ 1e9:	c3                   	ret
+
+00000000000001ea <while_with_break>:
+ 1ea:	55                   	push   rbp
+ 1eb:	48 89 e5             	mov    rbp,rsp
+ 1ee:	48 83 ec 10          	sub    rsp,0x10
+ 1f2:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 1f5:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+ 1fc:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+ 203:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 206:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+ 209:	7f 0c                	jg     217 <while_with_break+0x2d>
+ 20b:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 20e:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+ 211:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+ 215:	eb ec                	jmp    203 <while_with_break+0x19>
+ 217:	90                   	nop
+ 218:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 21b:	48 83 c4 10          	add    rsp,0x10
+ 21f:	5d                   	pop    rbp
+ 220:	c3                   	ret
+
+0000000000000221 <observe_no_update>:
+ 221:	55                   	push   rbp
+ 222:	48 89 e5             	mov    rbp,rsp
+ 225:	48 83 ec 10          	sub    rsp,0x10
+ 229:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 22c:	48 89 55 18          	mov    QWORD PTR [rbp+0x18],rdx
+ 230:	44 89 45 20          	mov    DWORD PTR [rbp+0x20],r8d
+ 234:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+ 23b:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+ 242:	eb 27                	jmp    26b <observe_no_update+0x4a>
+ 244:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 247:	8d 50 01             	lea    edx,[rax+0x1]
+ 24a:	89 55 fc             	mov    DWORD PTR [rbp-0x4],edx
+ 24d:	48 98                	cdqe
+ 24f:	48 8d 14 85 00 00 00 	lea    rdx,[rax*4+0x0]
+ 256:	00
+ 257:	48 8b 45 18          	mov    rax,QWORD PTR [rbp+0x18]
+ 25b:	48 01 c2             	add    rdx,rax
+ 25e:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 261:	89 02                	mov    DWORD PTR [rdx],eax
+ 263:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 266:	3b 45 20             	cmp    eax,DWORD PTR [rbp+0x20]
+ 269:	74 0a                	je     275 <observe_no_update+0x54>
+ 26b:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 26e:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+ 271:	7e d1                	jle    244 <observe_no_update+0x23>
+ 273:	eb 01                	jmp    276 <observe_no_update+0x55>
+ 275:	90                   	nop
+ 276:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 279:	48 83 c4 10          	add    rsp,0x10
+ 27d:	5d                   	pop    rbp
+ 27e:	c3                   	ret
+
+000000000000027f <observe_no_condition>:
+ 27f:	55                   	push   rbp
+ 280:	48 89 e5             	mov    rbp,rsp
+ 283:	48 83 ec 10          	sub    rsp,0x10
+ 287:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+ 28b:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+ 28e:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+ 295:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+ 29c:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 29f:	8d 50 01             	lea    edx,[rax+0x1]
+ 2a2:	89 55 fc             	mov    DWORD PTR [rbp-0x4],edx
+ 2a5:	48 98                	cdqe
+ 2a7:	48 8d 14 85 00 00 00 	lea    rdx,[rax*4+0x0]
+ 2ae:	00
+ 2af:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+ 2b3:	48 01 c2             	add    rdx,rax
+ 2b6:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+ 2b9:	89 02                	mov    DWORD PTR [rdx],eax
+ 2bb:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 2be:	3b 45 18             	cmp    eax,DWORD PTR [rbp+0x18]
+ 2c1:	74 06                	je     2c9 <observe_no_condition+0x4a>
+ 2c3:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+ 2c7:	eb d3                	jmp    29c <observe_no_condition+0x1d>
+ 2c9:	90                   	nop
+ 2ca:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 2cd:	48 83 c4 10          	add    rsp,0x10
+ 2d1:	5d                   	pop    rbp
+ 2d2:	c3                   	ret
+ 2d3:	90                   	nop
+ 2d4:	90                   	nop
+ 2d5:	90                   	nop
+ 2d6:	90                   	nop
+ 2d7:	90                   	nop
+ 2d8:	90                   	nop
+ 2d9:	90                   	nop
+ 2da:	90                   	nop
+ 2db:	90                   	nop
+ 2dc:	90                   	nop
+ 2dd:	90                   	nop
+ 2de:	90                   	nop
+ 2df:	90                   	nop

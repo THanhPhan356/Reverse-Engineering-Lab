@@ -134,6 +134,8 @@ ret
 
 ## 4. for: khởi tạo, kiểm tra, thân vòng lặp, cập nhật
 
+Đọc tiếp [thí nghiệm for và while](loops/README.md): đủ 8 tổ hợp giữ/bỏ ba phần của `for`, quan sát khi bỏ mà không bù, và đối chiếu với `while` bằng assembly.
+
 ```c
 int total = 0;
 for (int i = 1; i <= n; ++i) {
