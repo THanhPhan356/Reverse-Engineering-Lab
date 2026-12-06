@@ -1,0 +1,107 @@
+
+artifacts/basics.o:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <local_variables>:
+   0:	55                   	push   rbp
+   1:	48 89 e5             	mov    rbp,rsp
+   4:	48 83 ec 10          	sub    rsp,0x10
+   8:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+   b:	c7 45 fc 03 00 00 00 	mov    DWORD PTR [rbp-0x4],0x3
+  12:	8b 55 10             	mov    edx,DWORD PTR [rbp+0x10]
+  15:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  18:	01 d0                	add    eax,edx
+  1a:	89 45 f8             	mov    DWORD PTR [rbp-0x8],eax
+  1d:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  20:	48 83 c4 10          	add    rsp,0x10
+  24:	5d                   	pop    rbp
+  25:	c3                   	ret
+
+0000000000000026 <larger_signed>:
+  26:	55                   	push   rbp
+  27:	48 89 e5             	mov    rbp,rsp
+  2a:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  2d:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+  30:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  33:	3b 45 18             	cmp    eax,DWORD PTR [rbp+0x18]
+  36:	7e 05                	jle    3d <larger_signed+0x17>
+  38:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  3b:	eb 03                	jmp    40 <larger_signed+0x1a>
+  3d:	8b 45 18             	mov    eax,DWORD PTR [rbp+0x18]
+  40:	5d                   	pop    rbp
+  41:	c3                   	ret
+
+0000000000000042 <larger_unsigned>:
+  42:	55                   	push   rbp
+  43:	48 89 e5             	mov    rbp,rsp
+  46:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  49:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+  4c:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  4f:	39 45 18             	cmp    DWORD PTR [rbp+0x18],eax
+  52:	73 05                	jae    59 <larger_unsigned+0x17>
+  54:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  57:	eb 03                	jmp    5c <larger_unsigned+0x1a>
+  59:	8b 45 18             	mov    eax,DWORD PTR [rbp+0x18]
+  5c:	5d                   	pop    rbp
+  5d:	c3                   	ret
+
+000000000000005e <sum_to>:
+  5e:	55                   	push   rbp
+  5f:	48 89 e5             	mov    rbp,rsp
+  62:	48 83 ec 10          	sub    rsp,0x10
+  66:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  69:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  70:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  77:	eb 0a                	jmp    83 <sum_to+0x25>
+  79:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  7c:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+  7f:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+  83:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  86:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+  89:	7e ee                	jle    79 <sum_to+0x1b>
+  8b:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  8e:	48 83 c4 10          	add    rsp,0x10
+  92:	5d                   	pop    rbp
+  93:	c3                   	ret
+
+0000000000000094 <array_and_pointer>:
+  94:	55                   	push   rbp
+  95:	48 89 e5             	mov    rbp,rsp
+  98:	48 83 ec 10          	sub    rsp,0x10
+  9c:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+  a0:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+  a3:	c7 45 f4 04 00 00 00 	mov    DWORD PTR [rbp-0xc],0x4
+  aa:	c7 45 f8 07 00 00 00 	mov    DWORD PTR [rbp-0x8],0x7
+  b1:	c7 45 fc 09 00 00 00 	mov    DWORD PTR [rbp-0x4],0x9
+  b8:	8b 55 f8             	mov    edx,DWORD PTR [rbp-0x8]
+  bb:	8b 45 18             	mov    eax,DWORD PTR [rbp+0x18]
+  be:	48 98                	cdqe
+  c0:	48 8d 0c 85 00 00 00 	lea    rcx,[rax*4+0x0]
+  c7:	00 
+  c8:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+  cc:	48 01 c8             	add    rax,rcx
+  cf:	8b 00                	mov    eax,DWORD PTR [rax]
+  d1:	01 d0                	add    eax,edx
+  d3:	48 83 c4 10          	add    rsp,0x10
+  d7:	5d                   	pop    rbp
+  d8:	c3                   	ret
+
+00000000000000d9 <call_example>:
+  d9:	55                   	push   rbp
+  da:	48 89 e5             	mov    rbp,rsp
+  dd:	48 83 ec 20          	sub    rsp,0x20
+  e1:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  e4:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+  e7:	8b 55 18             	mov    edx,DWORD PTR [rbp+0x18]
+  ea:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  ed:	89 c1                	mov    ecx,eax
+  ef:	e8 32 ff ff ff       	call   26 <larger_signed>
+  f4:	83 c0 01             	add    eax,0x1
+  f7:	48 83 c4 20          	add    rsp,0x20
+  fb:	5d                   	pop    rbp
+  fc:	c3                   	ret
+  fd:	90                   	nop
+  fe:	90                   	nop
+  ff:	90                   	nop

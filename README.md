@@ -33,6 +33,8 @@ I intend to respect that commitment throughout this learning journey. This is a 
 
 ## Getting Started
 
+Start with [C-to-assembly examples](example/README.md) (Vietnamese): declarations, signed/unsigned `if/else`, loops, arrays, pointers, and function calls, with generated assembly and local checks. Review [Assembly with emu8086](https://github.com/THanhPhan356/assembly-with-emu-8086) alongside them for register, flags, and stack fundamentals.
+
 1. Choose a general concept and write an independent demonstration of it.
 2. Create an exercise directory, such as `exercises/001-loop-analysis/`.
 3. Copy the [exercise template](exercise-template.md) into that directory as `README.md`.
