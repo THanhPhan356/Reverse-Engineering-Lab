@@ -1,0 +1,235 @@
+
+artifacts/declarations.o:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <initialized_local>:
+   0:	55                   	push   rbp
+   1:	48 89 e5             	mov    rbp,rsp
+   4:	48 83 ec 10          	sub    rsp,0x10
+   8:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+   b:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+   e:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  11:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  14:	48 83 c4 10          	add    rsp,0x10
+  18:	5d                   	pop    rbp
+  19:	c3                   	ret
+
+000000000000001a <assigned_later>:
+  1a:	55                   	push   rbp
+  1b:	48 89 e5             	mov    rbp,rsp
+  1e:	48 83 ec 10          	sub    rsp,0x10
+  22:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  25:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  28:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  2b:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  2e:	48 83 c4 10          	add    rsp,0x10
+  32:	5d                   	pop    rbp
+  33:	c3                   	ret
+
+0000000000000034 <unused_declaration>:
+  34:	55                   	push   rbp
+  35:	48 89 e5             	mov    rbp,rsp
+  38:	b8 00 00 00 00       	mov    eax,0x0
+  3d:	5d                   	pop    rbp
+  3e:	c3                   	ret
+
+000000000000003f <signed_byte>:
+  3f:	55                   	push   rbp
+  40:	48 89 e5             	mov    rbp,rsp
+  43:	48 83 ec 10          	sub    rsp,0x10
+  47:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+  4b:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+  4f:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+  52:	88 45 ff             	mov    BYTE PTR [rbp-0x1],al
+  55:	0f be 45 ff          	movsx  eax,BYTE PTR [rbp-0x1]
+  59:	48 83 c4 10          	add    rsp,0x10
+  5d:	5d                   	pop    rbp
+  5e:	c3                   	ret
+
+000000000000005f <unsigned_byte>:
+  5f:	55                   	push   rbp
+  60:	48 89 e5             	mov    rbp,rsp
+  63:	48 83 ec 10          	sub    rsp,0x10
+  67:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+  6b:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+  6f:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+  72:	88 45 ff             	mov    BYTE PTR [rbp-0x1],al
+  75:	0f b6 45 ff          	movzx  eax,BYTE PTR [rbp-0x1]
+  79:	48 83 c4 10          	add    rsp,0x10
+  7d:	5d                   	pop    rbp
+  7e:	c3                   	ret
+
+000000000000007f <wide_local>:
+  7f:	55                   	push   rbp
+  80:	48 89 e5             	mov    rbp,rsp
+  83:	48 83 ec 10          	sub    rsp,0x10
+  87:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+  8b:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+  8f:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  93:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  97:	48 83 c4 10          	add    rsp,0x10
+  9b:	5d                   	pop    rbp
+  9c:	c3                   	ret
+
+000000000000009d <floating_local>:
+  9d:	55                   	push   rbp
+  9e:	48 89 e5             	mov    rbp,rsp
+  a1:	48 83 ec 10          	sub    rsp,0x10
+  a5:	f2 0f 11 45 10       	movsd  QWORD PTR [rbp+0x10],xmm0
+  aa:	f2 0f 10 05 08 00 00 	movsd  xmm0,QWORD PTR [rip+0x8]        # ba <floating_local+0x1d>
+  b1:	00
+			ae: IMAGE_REL_AMD64_REL32	.rdata
+  b2:	f2 0f 11 45 f8       	movsd  QWORD PTR [rbp-0x8],xmm0
+  b7:	f2 0f 10 45 10       	movsd  xmm0,QWORD PTR [rbp+0x10]
+  bc:	f2 0f 59 45 f8       	mulsd  xmm0,QWORD PTR [rbp-0x8]
+  c1:	48 83 c4 10          	add    rsp,0x10
+  c5:	5d                   	pop    rbp
+  c6:	c3                   	ret
+
+00000000000000c7 <read_storage>:
+  c7:	55                   	push   rbp
+  c8:	48 89 e5             	mov    rbp,rsp
+  cb:	8b 15 00 00 00 00    	mov    edx,DWORD PTR [rip+0x0]        # d1 <read_storage+0xa>
+			cd: IMAGE_REL_AMD64_REL32	.data
+  d1:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # d7 <read_storage+0x10>
+			d3: IMAGE_REL_AMD64_REL32	.bss
+  d7:	01 d0                	add    eax,edx
+  d9:	ba 09 00 00 00       	mov    edx,0x9
+  de:	01 c2                	add    edx,eax
+  e0:	8b 05 04 00 00 00    	mov    eax,DWORD PTR [rip+0x4]        # ea <read_storage+0x23>
+			e2: IMAGE_REL_AMD64_REL32	.data
+  e6:	01 c2                	add    edx,eax
+  e8:	48 8b 05 00 00 00 00 	mov    rax,QWORD PTR [rip+0x0]        # ef <read_storage+0x28>
+			eb: IMAGE_REL_AMD64_REL32	.refptr.external_value
+  ef:	8b 00                	mov    eax,DWORD PTR [rax]
+  f1:	01 d0                	add    eax,edx
+  f3:	5d                   	pop    rbp
+  f4:	c3                   	ret
+
+00000000000000f5 <static_local>:
+  f5:	55                   	push   rbp
+  f6:	48 89 e5             	mov    rbp,rsp
+  f9:	8b 05 04 00 00 00    	mov    eax,DWORD PTR [rip+0x4]        # 103 <static_local+0xe>
+			fb: IMAGE_REL_AMD64_REL32	.bss
+  ff:	83 c0 01             	add    eax,0x1
+ 102:	89 05 04 00 00 00    	mov    DWORD PTR [rip+0x4],eax        # 10c <static_local+0x17>
+			104: IMAGE_REL_AMD64_REL32	.bss
+ 108:	8b 05 04 00 00 00    	mov    eax,DWORD PTR [rip+0x4]        # 112 <const_local+0x2>
+			10a: IMAGE_REL_AMD64_REL32	.bss
+ 10e:	5d                   	pop    rbp
+ 10f:	c3                   	ret
+
+0000000000000110 <const_local>:
+ 110:	55                   	push   rbp
+ 111:	48 89 e5             	mov    rbp,rsp
+ 114:	48 83 ec 10          	sub    rsp,0x10
+ 118:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 11b:	c7 45 fc 03 00 00 00 	mov    DWORD PTR [rbp-0x4],0x3
+ 122:	8b 55 10             	mov    edx,DWORD PTR [rbp+0x10]
+ 125:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 128:	01 d0                	add    eax,edx
+ 12a:	48 83 c4 10          	add    rsp,0x10
+ 12e:	5d                   	pop    rbp
+ 12f:	c3                   	ret
+
+0000000000000130 <volatile_local>:
+ 130:	55                   	push   rbp
+ 131:	48 89 e5             	mov    rbp,rsp
+ 134:	48 83 ec 10          	sub    rsp,0x10
+ 138:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 13b:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+ 13e:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+ 141:	8b 55 fc             	mov    edx,DWORD PTR [rbp-0x4]
+ 144:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 147:	01 d0                	add    eax,edx
+ 149:	48 83 c4 10          	add    rsp,0x10
+ 14d:	5d                   	pop    rbp
+ 14e:	c3                   	ret
+
+000000000000014f <array_element>:
+ 14f:	55                   	push   rbp
+ 150:	48 89 e5             	mov    rbp,rsp
+ 153:	48 83 ec 10          	sub    rsp,0x10
+ 157:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 15a:	c7 45 f4 04 00 00 00 	mov    DWORD PTR [rbp-0xc],0x4
+ 161:	c7 45 f8 07 00 00 00 	mov    DWORD PTR [rbp-0x8],0x7
+ 168:	c7 45 fc 09 00 00 00 	mov    DWORD PTR [rbp-0x4],0x9
+ 16f:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+ 172:	48 98                	cdqe
+ 174:	8b 44 85 f4          	mov    eax,DWORD PTR [rbp+rax*4-0xc]
+ 178:	48 83 c4 10          	add    rsp,0x10
+ 17c:	5d                   	pop    rbp
+ 17d:	c3                   	ret
+
+000000000000017e <string_byte>:
+ 17e:	55                   	push   rbp
+ 17f:	48 89 e5             	mov    rbp,rsp
+ 182:	48 83 ec 10          	sub    rsp,0x10
+ 186:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 189:	c7 45 fc 63 61 74 00 	mov    DWORD PTR [rbp-0x4],0x746163
+ 190:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+ 193:	48 98                	cdqe
+ 195:	0f b6 44 05 fc       	movzx  eax,BYTE PTR [rbp+rax*1-0x4]
+ 19a:	0f b6 c0             	movzx  eax,al
+ 19d:	48 83 c4 10          	add    rsp,0x10
+ 1a1:	5d                   	pop    rbp
+ 1a2:	c3                   	ret
+
+00000000000001a3 <literal_byte>:
+ 1a3:	55                   	push   rbp
+ 1a4:	48 89 e5             	mov    rbp,rsp
+ 1a7:	48 83 ec 10          	sub    rsp,0x10
+ 1ab:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+ 1ae:	48 8d 05 04 00 00 00 	lea    rax,[rip+0x4]        # 1b9 <literal_byte+0x16>
+			1b1: IMAGE_REL_AMD64_REL32	.rdata
+ 1b5:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+ 1b9:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+ 1bc:	48 63 d0             	movsxd rdx,eax
+ 1bf:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+ 1c3:	48 01 d0             	add    rax,rdx
+ 1c6:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 1c9:	0f b6 c0             	movzx  eax,al
+ 1cc:	48 83 c4 10          	add    rsp,0x10
+ 1d0:	5d                   	pop    rbp
+ 1d1:	c3                   	ret
+
+00000000000001d2 <pointer_element>:
+ 1d2:	55                   	push   rbp
+ 1d3:	48 89 e5             	mov    rbp,rsp
+ 1d6:	48 83 ec 10          	sub    rsp,0x10
+ 1da:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+ 1de:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+ 1e1:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+ 1e5:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+ 1e9:	8b 45 18             	mov    eax,DWORD PTR [rbp+0x18]
+ 1ec:	48 98                	cdqe
+ 1ee:	48 8d 14 85 00 00 00 	lea    rdx,[rax*4+0x0]
+ 1f5:	00
+ 1f6:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+ 1fa:	48 01 d0             	add    rax,rdx
+ 1fd:	8b 00                	mov    eax,DWORD PTR [rax]
+ 1ff:	48 83 c4 10          	add    rsp,0x10
+ 203:	5d                   	pop    rbp
+ 204:	c3                   	ret
+
+0000000000000205 <record_fields>:
+ 205:	55                   	push   rbp
+ 206:	48 89 e5             	mov    rbp,rsp
+ 209:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+ 20d:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+ 211:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 214:	0f b6 d0             	movzx  edx,al
+ 217:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+ 21b:	8b 40 04             	mov    eax,DWORD PTR [rax+0x4]
+ 21e:	01 c2                	add    edx,eax
+ 220:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+ 224:	0f b7 40 08          	movzx  eax,WORD PTR [rax+0x8]
+ 228:	98                   	cwde
+ 229:	01 d0                	add    eax,edx
+ 22b:	5d                   	pop    rbp
+ 22c:	c3                   	ret
+ 22d:	90                   	nop
+ 22e:	90                   	nop
+ 22f:	90                   	nop

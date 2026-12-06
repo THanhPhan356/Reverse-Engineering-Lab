@@ -1,0 +1,63 @@
+
+artifacts/declarations.o:     file format pe-x86-64
+
+SYMBOL TABLE:
+[  0](sec -2)(fl 0x00)(ty    0)(scl 103) (nx 1) 0x0000000000000000 declarations.c
+File
+[  2](sec  2)(fl 0x00)(ty    0)(scl   3) (nx 0) 0x0000000000000004 internal_value
+[  3](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x0000000000000000 initialized_local
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 5
+[  5](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x000000000000001a assigned_later
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 7
+[  7](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x0000000000000034 unused_declaration
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 9
+[  9](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x000000000000003f signed_byte
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 11
+[ 11](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x000000000000005f unsigned_byte
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 13
+[ 13](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x000000000000007f wide_local
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 15
+[ 15](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x000000000000009d floating_local
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 17
+[ 17](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x00000000000000c7 read_storage
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 21
+[ 19](sec  8)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .rdata$.refptr.external_value
+AUX scnlen 0x8 nreloc 1 nlnno 0 checksum 0x0 assoc 0 comdat 2
+[ 21](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x00000000000000f5 static_local
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 24
+[ 23](sec  3)(fl 0x00)(ty    0)(scl   3) (nx 0) 0x0000000000000004 visits.0
+[ 24](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x0000000000000110 const_local
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 26
+[ 26](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x0000000000000130 volatile_local
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 28
+[ 28](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x000000000000014f array_element
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 30
+[ 30](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x000000000000017e string_byte
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 32
+[ 32](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x00000000000001a3 literal_byte
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 34
+[ 34](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x00000000000001d2 pointer_element
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 36
+[ 36](sec  1)(fl 0x00)(ty   20)(scl   2) (nx 1) 0x0000000000000205 record_fields
+AUX tagndx 0 ttlsiz 0x0 lnnos 0 next 0
+[ 38](sec  1)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .text
+AUX scnlen 0x22d nreloc 9 nlnno 0
+[ 40](sec  2)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .data
+AUX scnlen 0x8 nreloc 0 nlnno 0
+[ 42](sec  3)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .bss
+AUX scnlen 0x8 nreloc 0 nlnno 0
+[ 44](sec  4)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .rdata
+AUX scnlen 0x10 nreloc 0 nlnno 0
+[ 46](sec  5)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .xdata
+AUX scnlen 0xb0 nreloc 0 nlnno 0
+[ 48](sec  6)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .pdata
+AUX scnlen 0xc0 nreloc 48 nlnno 0
+[ 50](sec  7)(fl 0x00)(ty    0)(scl   3) (nx 1) 0x0000000000000000 .rdata$zzz
+AUX scnlen 0x2b nreloc 0 nlnno 0
+[ 52](sec  2)(fl 0x00)(ty    0)(scl   2) (nx 0) 0x0000000000000000 global_initialized
+[ 53](sec  3)(fl 0x00)(ty    0)(scl   2) (nx 0) 0x0000000000000000 global_zero
+[ 54](sec  4)(fl 0x00)(ty    0)(scl   2) (nx 0) 0x0000000000000000 global_constant
+[ 55](sec  8)(fl 0x00)(ty    0)(scl   2) (nx 0) 0x0000000000000000 .refptr.external_value
+[ 56](sec  0)(fl 0x00)(ty    0)(scl   2) (nx 0) 0x0000000000000000 external_value
+
+

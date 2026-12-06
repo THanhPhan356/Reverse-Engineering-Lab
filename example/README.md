@@ -44,6 +44,8 @@ Các dòng `.globl`, `.align`, `.seh_*` là chỉ thị cho assembler/metadata, 
 
 ## 2. Khai báo, khởi tạo và gán biến
 
+Đọc thêm [thí nghiệm khai báo C và dấu hiệu trong assembly](declarations/README.md): biến local/global, `static`, `const`, `volatile`, `extern`, kiểu số, mảng, chuỗi, con trỏ và struct.
+
 ```c
 int initialized_global = 7;
 int zero_global;
