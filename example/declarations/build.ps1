@@ -21,7 +21,8 @@ try {
 
     $symbols = objdump -t artifacts/declarations.o
     if ($LASTEXITCODE -ne 0) { throw 'Symbol inspection failed' }
-    $symbols | ForEach-Object { $_.TrimEnd() } | Set-Content -Encoding utf8 declarations-symbols.txt
+    $symbolText = ($symbols | ForEach-Object { $_.TrimEnd() }) -join "`n"
+    $symbolText.TrimEnd() | Set-Content -Encoding utf8 declarations-symbols.txt
 }
 finally {
     Pop-Location
